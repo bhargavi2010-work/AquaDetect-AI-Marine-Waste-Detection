@@ -1,0 +1,41 @@
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Model weights & training runs (downloaded via backend/download_models.py)
+*.pt
+weights/
+runs/
+backend/runs/
+backend/models/*.pt
+!backend/models/.gitkeep
+
+# Local runtime state & temporary files
+backend/data/history.json
+backend/session_state.json
+*.cache
+temp/
+*.mp4
+*.avi
+
+# Local loose test images & academic documents (keep repo code-focused)
+1.jpg
+2.jpg
+3.jpg
+user_trash_ball.jpg
+*.docx
+*.pptx
+*.pdf
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE specific
+.DS_Store
+Thumbs.db
+.vscode/

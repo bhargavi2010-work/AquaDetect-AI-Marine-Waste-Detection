@@ -1,0 +1,21 @@
+# Marine waste dataset (YOLO format). Class ids/names are defined in backend/services/taxonomy.py
+# `path` is intentionally omitted: Ultralytics then resolves everything relative to this file,
+# so the project works on any machine / folder.
+train: images/train
+val: images/val
+test: images/test
+
+nc: 12
+names:
+  0: plastic_bottle
+  1: plastic_bag
+  2: food_wrapper
+  3: plastic_container
+  4: fishing_related_plastic
+  5: other_plastic_waste
+  6: glass_bottle
+  7: metal_can
+  8: other_metal_waste
+  9: organic_waste
+  10: paper_cardboard
+  11: other_waste

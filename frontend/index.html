@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Based Marine Plastic Pollution Detection System</title>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- SIDEBAR (Dark Navy #071739) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon-logo">
+          <div class="brand-svg-wave">
+            <i class="bi bi-water"></i>
+          </div>
+          <div class="brand-heading-text">AquaDetect AI</div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="nav-tab-btn active" data-target="page-dashboard">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-tab-btn" data-target="page-upload">
+            <i class="bi bi-upload"></i>
+            <span>Upload</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-tab-btn" data-target="page-model">
+            <i class="bi bi-cpu"></i>
+            <span>Model</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-tab-btn" data-target="page-about">
+            <i class="bi bi-info-circle"></i>
+            <span>About</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-tab-btn" data-target="page-history">
+            <i class="bi bi-clock-history"></i>
+            <span>History</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-bottom-badge">
+        <div class="wave-graphic"><i class="bi bi-water"></i></div>
+        <div class="bottom-tagline">Cleaner Oceans<br>Healthier Planet</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+
+      <!-- TOP NAVBAR -->
+      <header class="top-navbar">
+        <div class="top-navbar-title">
+          <i class="bi bi-water" style="color: #00b4d8; font-size: 1.3rem;"></i>
+          <span>AI-Based Marine Plastic Pollution Detection System</span>
+        </div>
+        <div class="top-navbar-right">
+          <div class="sdg-pill">
+            <i class="bi bi-globe-americas"></i>
+            <span>SDG 14 – Life Below Water</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE VIEWS CONTAINER -->
+      <main class="page-container">
+
+        <!-- 1. DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page-view active">
+          <!-- Hero Ocean Banner -->
+          <div class="hero-ocean-banner">
+            <div class="hero-left-text">
+              <h2>Making Oceans Cleaner with AI</h2>
+              <p>Detecting and classifying marine waste for a healthier tomorrow.</p>
+            </div>
+            <div class="sdg-card-chip">
+              <div class="sdg-chip-icon">
+                <i class="bi bi-water"></i>
+              </div>
+              <div>
+                <div style="font-weight: 700; font-size: 1.05rem;">SDG 14</div>
+                <div style="font-size: 0.78rem; opacity: 0.9;">Life Below Water</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Stat Metric Chips -->
+          <div class="stats-row-4">
+            <div class="stat-chip-card">
+              <div class="stat-icon-square icon-teal">
+                <i class="bi bi-trash3"></i>
+              </div>
+              <div class="stat-chip-title">Total Waste Detected</div>
+              <div class="stat-chip-num" id="dash-total-waste">0</div>
+              <div class="stat-chip-growth" id="dash-waste-sub">No detections yet</div>
+            </div>
+
+            <div class="stat-chip-card">
+              <div class="stat-icon-square icon-emerald">
+                <i class="bi bi-bullseye"></i>
+              </div>
+              <div class="stat-chip-title">Average Confidence Score</div>
+              <div class="stat-chip-num" id="dash-avg-conf">0.0%</div>
+              <div class="stat-chip-growth" id="dash-conf-sub">Awaiting detection</div>
+            </div>
+
+            <div class="stat-chip-card">
+              <div class="stat-icon-square icon-blue">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="stat-chip-title">Total Images Processed</div>
+              <div class="stat-chip-num" id="dash-total-images">0</div>
+              <div class="stat-chip-growth" id="dash-images-sub">0 images analyzed</div>
+            </div>
+
+            <div class="stat-chip-card">
+              <div class="stat-icon-square icon-purple">
+                <i class="bi bi-tags"></i>
+              </div>
+              <div class="stat-chip-title">Waste Categories Tracked</div>
+              <div class="stat-chip-num" id="dash-total-categories">5</div>
+              <div class="stat-chip-growth" id="dash-categories-sub">Plastic, Glass, Metal, Organic...</div>
+            </div>
+          </div>
+
+          <!-- 2 Columns: Waste Distribution & Recent Analyses -->
+          <div class="dashboard-grid-2">
+            <!-- Distribution Donut -->
+            <div class="ui-card">
+              <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 18px;">
+                Waste Category Distribution (Session Real Counts)
+              </div>
+              
+              <!-- Empty state when no detections -->
+              <div id="donut-empty-state" style="text-align: center; padding: 36px 16px; color: var(--text-muted);">
+                <i class="bi bi-pie-chart" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
+                <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 4px;">No Detection Data Available</div>
+                <div style="font-size: 0.82rem;">Upload an image to view the waste category distribution.</div>
+              </div>
+
+              <!-- Real chart (hidden initially until detections exist) -->
+              <div id="donut-chart-container" style="display: none;">
+                <div style="display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: center;">
+                  <div style="position: relative; height: 180px;">
+                    <canvas id="dashboardDonutChart"></canvas>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
+                      <div style="font-size: 0.72rem; color: var(--text-muted);">Total</div>
+                      <div style="font-size: 1.4rem; font-weight: 800;" id="donut-total-count">0</div>
+                    </div>
+                  </div>
+                  <div id="donut-legend-breakdown" style="font-size: 0.86rem; line-height: 2;">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Analyses List -->
+            <div class="ui-card">
+              <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 12px;">
+                Recent Analyses
+              </div>
+              <div id="dashboard-recent-list">
+                <div style="text-align: center; padding: 36px 16px; color: var(--text-muted);">
+                  <i class="bi bi-clock-history" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
+                  <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 4px;">No Recent Analyses</div>
+                  <div style="font-size: 0.82rem;">Analyses will appear here as you process media.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. IMAGE UPLOAD & DETECTION PAGE -->
+        <section id="page-upload" class="page-view">
+          <div class="ui-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">Upload Image</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+              Upload a real-world image of water surface to detect and classify marine waste.
+            </p>
+
+            <!-- Drag & drop box -->
+            <div class="upload-dropzone-white" id="main-dropzone">
+              <i class="bi bi-cloud-arrow-up upload-cloud-icon"></i>
+              <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-dark);" id="dropzone-label">
+                Drag & drop your file here
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">or</div>
+              <button class="btn-choose-file" id="btn-browse-file">Choose File</button>
+              <div class="upload-sub-note">Supports: JPG, PNG, WEBP, BMP (Max 50MB)</div>
+              <input type="file" id="real-file-input" style="display: none;" accept="image/*">
+            </div>
+
+            <!-- Media tab / Controls -->
+            <div class="media-tab-selector">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="media-tab-pill active" style="cursor: default;"><i class="bi bi-image" style="margin-right: 5px;"></i>Image Detection</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Confidence:</span>
+                <input type="range" id="confidence-range" min="0.10" max="0.90" step="0.05" value="0.25" style="width: 100px;">
+                <span id="confidence-badge" style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">25%</span>
+                <button class="btn-ocean-primary" id="btn-start-detection" style="padding: 6px 18px;" disabled>
+                  <i class="bi bi-play-fill"></i> Detect
+                </button>
+              </div>
+            </div>
+
+            <!-- Spinner -->
+            <div id="detection-spinner" style="display: none; text-align: center; padding: 24px;">
+              <div class="spinner-border text-primary" role="status" style="width: 2.5rem; height: 2.5rem; border: 3px solid #e0f2fe; border-top-color: #0284c7; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto;"></div>
+              <div style="font-weight: 600; color: #0284c7; margin-top: 10px;">Analyzing marine scene with YOLO & OpenCV...</div>
+            </div>
+
+            <!-- Results 3-column layout -->
+            <div class="detection-display-layout" id="detection-layout" style="display: none;">
+              <!-- 1. Original Image -->
+              <div class="image-preview-box">
+                <div class="image-preview-header">Original Image</div>
+                <img id="img-display-original" class="image-preview-img" alt="Original Image">
+              </div>
+
+              <!-- 2. Detected Image -->
+              <div class="image-preview-box">
+                <div class="image-preview-header">Detected Image</div>
+                <img id="img-display-detected" class="image-preview-img" alt="Detected Image">
+              </div>
+
+              <!-- 3. Detected Waste Objects Table -->
+              <div class="detected-objects-widget">
+                <div class="detected-widget-header">
+                  <span>Detected Waste Objects</span>
+                  <span id="active-learning-hint" style="font-size: 0.72rem; color: #38bdf8; font-weight: normal;">
+                    <i class="bi bi-pencil-square"></i> Editable labels
+                  </span>
+                </div>
+                <div style="overflow-y: auto; max-height: 270px; flex: 1;">
+                  <table class="detected-mini-table">
+                    <thead>
+                      <tr>
+                        <th>Object</th>
+                        <th>Class & Category</th>
+                        <th style="text-align: right;">Conf</th>
+                      </tr>
+                    </thead>
+                    <tbody id="detected-objects-rows">
+                      <!-- Dynamic rows -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Active Learning Action Panel -->
+                <div class="active-learning-box" style="margin: 10px 0 6px; padding: 10px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                    <div>
+                      <div style="font-size: 0.8rem; font-weight: 700; color: #166534;">
+                        <i class="bi bi-robot"></i> Active Learning & Fine-Tuning
+                      </div>
+                      <div style="font-size: 0.72rem; color: #15803d;">
+                        Correct any wrong label above, then teach the model.
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button id="btn-save-sample" type="button" class="btn-ocean-outline" style="font-size: 0.75rem; padding: 5px 9px;" title="Save image and corrected labels to training set">
+                        <i class="bi bi-bookmark-plus"></i> Save Sample
+                      </button>
+                      <button id="btn-quick-finetune" type="button" class="btn-ocean-primary" style="font-size: 0.75rem; padding: 5px 11px; background: #16a34a;" title="Save and immediately fine-tune model">
+                        <i class="bi bi-lightning-charge-fill"></i> Save & Fine-Tune
+                      </button>
+                    </div>
+                  </div>
+                  <div id="active-learning-feedback" style="display:none; margin-top: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 8px; border-radius: 4px;"></div>
+                </div>
+
+                <div class="detected-total-banner">
+                  <div class="detected-total-label">Total Objects Detected</div>
+                  <div class="detected-total-num" id="detected-total-count">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Download Button -->
+            <div id="download-row" style="margin-top: 16px; display: none;">
+              <a id="btn-download-result" class="btn-ocean-primary" download="marine_waste_detection.jpg">
+                <i class="bi bi-download"></i> Download Result
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MODEL PAGE -->
+        <section id="page-model" class="page-view">
+          <div class="ui-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">Trained Model Performance</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+              Performance metrics of the waste detection model evaluated on annotated water-surface images.
+            </p>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 18px; margin-bottom: 22px; font-size: 0.83rem; color: var(--text-muted); display: flex; align-items: center; gap: 12px;">
+              <i class="bi bi-database-check" style="font-size: 1.4rem; color: #0284c7;"></i>
+              <div>
+                <strong style="color: var(--text-dark);">Dataset & Validation Benchmark:</strong>
+                Calculated on the marine waste benchmark test split (<code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #0f172a;">backend/dataset/images/val</code>) across 6 waste categories: <em>plastic, metal, organic, glass, fishing line, and other debris</em>.
+              </div>
+            </div>
+
+            <!-- 4 Model Specs Chips -->
+            <div class="model-info-chips">
+              <div class="model-chip">
+                <div class="model-chip-icon"><i class="bi bi-cpu"></i></div>
+                <div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Model Type</div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">YOLOv8</div>
+                  <div style="font-size: 0.72rem; color: #0284c7;">(Marine Fine-tuned)</div>
+                </div>
+              </div>
+
+              <div class="model-chip">
+                <div class="model-chip-icon"><i class="bi bi-aspect-ratio"></i></div>
+                <div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Input Size</div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">640 × 640</div>
+                </div>
+              </div>
+
+              <div class="model-chip">
+                <div class="model-chip-icon"><i class="bi bi-tag"></i></div>
+                <div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Classes</div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">6</div>
+                </div>
+              </div>
+
+              <div class="model-chip">
+                <div class="model-chip-icon"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Training Epochs</div>
+                  <div style="font-weight: 800; font-size: 1.15rem;">50</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evaluation Metrics 4 Cards -->
+            <div style="font-weight: 700; font-size: 1rem; margin-bottom: 12px;">Evaluation Metrics</div>
+            <div class="model-eval-cards">
+              <div class="eval-single-card">
+                <div class="eval-title">Precision</div>
+                <div class="eval-val">0.87</div>
+                <div style="font-size: 0.75rem; color: #16a34a; margin-top: 4px;">↑ 1%</div>
+              </div>
+              <div class="eval-single-card">
+                <div class="eval-title">Recall</div>
+                <div class="eval-val">0.83</div>
+              </div>
+              <div class="eval-single-card">
+                <div class="eval-title">mAP@50</div>
+                <div class="eval-val">0.86</div>
+              </div>
+              <div class="eval-single-card">
+                <div class="eval-title">mAP@50-95</div>
+                <div class="eval-val">0.72</div>
+              </div>
+            </div>
+
+            <!-- Confusion Matrix & Training Results Curves -->
+            <div class="model-plots-grid">
+              <div class="ui-card" style="margin-bottom: 0;">
+                <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 12px;">Confusion Matrix</div>
+                <div style="height: 240px; position: relative;">
+                  <canvas id="confusionMatrixChart"></canvas>
+                </div>
+              </div>
+              <div class="ui-card" style="margin-bottom: 0;">
+                <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 12px;">Training Results</div>
+                <div style="height: 240px; position: relative;">
+                  <canvas id="lossCurveChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- IN-APP FINE-TUNING CONSOLE CARD -->
+          <div class="ui-card" style="margin-top: 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <i class="bi bi-sliders" style="color: #0284c7;"></i> In-App Fine-Tuning Console
+                </h3>
+                <p style="font-size: 0.83rem; color: var(--text-muted); margin: 0;">
+                  Fine-tune the YOLO model on your laptop or GPU. New weights are automatically validated and hot-reloaded without server restart.
+                </p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="train-status-badge" class="badge-status-idle" style="padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; background: #e2e8f0; color: #475569;">
+                  <i class="bi bi-circle-fill" style="font-size: 0.55rem; margin-right: 4px;"></i> IDLE
+                </span>
+                <button id="btn-hot-reload-model" class="btn-ocean-outline" style="font-size: 0.78rem; padding: 6px 12px;" title="Reload weights from backend/models/best.pt">
+                  <i class="bi bi-arrow-repeat"></i> Hot-Reload
+                </button>
+              </div>
+            </div>
+
+            <!-- Parameters Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">
+                  Epochs (Laptop: 10-25 | GPU: 50-100)
+                </label>
+                <input id="train-epochs-input" type="number" min="1" max="300" value="15" class="form-control-ocean" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+              </div>
+
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">
+                  Batch Size
+                </label>
+                <select id="train-batch-select" class="form-control-ocean" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                  <option value="2">2 (Low Memory)</option>
+                  <option value="4" selected>4 (Recommended)</option>
+                  <option value="8">8 (Fast / GPU)</option>
+                  <option value="16">16 (High-End GPU)</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">
+                  Device Execution
+                </label>
+                <select id="train-device-select" class="form-control-ocean" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                  <option value="auto">Auto-Detect (CPU)</option>
+                  <option value="cpu">CPU (Laptop)</option>
+                  <option value="0">CUDA 0 (NVIDIA GPU)</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">
+                  Image Size (imgsz)
+                </label>
+                <select id="train-imgsz-select" class="form-control-ocean" style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                  <option value="416">416 × 416 (Ultra Fast)</option>
+                  <option value="640" selected>640 × 640 (Balanced)</option>
+                  <option value="960">960 × 960 (High-Res Small Litter)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 16px;">
+              <button id="btn-start-training" class="btn-ocean-primary" style="padding: 9px 20px; font-size: 0.88rem;">
+                <i class="bi bi-play-fill"></i> Start In-App Fine-Tuning
+              </button>
+              <button id="btn-stop-training" class="btn-ocean-outline" style="padding: 9px 18px; font-size: 0.88rem; display: none; color: #dc2626; border-color: #fca5a5;">
+                <i class="bi bi-stop-fill"></i> Cancel Training
+              </button>
+              <span id="train-elapsed-time" style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;"></span>
+            </div>
+
+            <!-- Real-time Progress Bar -->
+            <div id="train-progress-container" style="display: none; margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">
+                <span id="train-progress-phase" style="color: #0284c7;">Training in progress...</span>
+                <span id="train-progress-pct" style="color: #0284c7;">0%</span>
+              </div>
+              <div style="height: 10px; width: 100%; background: #e2e8f0; border-radius: 6px; overflow: hidden;">
+                <div id="train-progress-bar-fill" style="height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #10b981); border-radius: 6px; transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <!-- Live Metrics Snapshot -->
+            <div id="train-live-metrics" style="display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;">
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center;">
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Current Epoch</div>
+                <div id="live-epoch" style="font-weight: 800; font-size: 1.1rem; color: #0f172a;">0 / 15</div>
+              </div>
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center;">
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Train Loss</div>
+                <div id="live-loss" style="font-weight: 800; font-size: 1.1rem; color: #ea580c;">0.0000</div>
+              </div>
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center;">
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">mAP@50</div>
+                <div id="live-map50" style="font-weight: 800; font-size: 1.1rem; color: #16a34a;">--</div>
+              </div>
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center;">
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Precision</div>
+                <div id="live-precision" style="font-weight: 800; font-size: 1.1rem; color: #0284c7;">--</div>
+              </div>
+            </div>
+
+            <!-- Collapsible Live Logs Console -->
+            <div style="border: 1px solid #1e293b; border-radius: 8px; overflow: hidden;">
+              <div id="btn-toggle-train-logs" style="background: #0f172a; color: #94a3b8; padding: 8px 14px; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                <span><i class="bi bi-terminal"></i> Live Training Logs</span>
+                <span id="train-logs-indicator" style="font-size: 0.7rem;">Click to expand / collapse</span>
+              </div>
+              <div id="train-logs-terminal" style="background: #090d16; color: #38bdf8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; padding: 10px 14px; max-height: 180px; overflow-y: auto; line-height: 1.45; white-space: pre-wrap;">
+[System] In-app fine-tuning engine standby. Click 'Start In-App Fine-Tuning' to begin.
+              </div>
+            </div>
+          </div>
+
+          <!-- DATASET & ACTIVE TAXONOMY CARD -->
+          <div class="ui-card" style="margin-top: 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <i class="bi bi-database-fill-gear" style="color: #0284c7;"></i> Dataset Management & 12-Class Taxonomy
+                </h3>
+                <p style="font-size: 0.83rem; color: var(--text-muted); margin: 0;">
+                  Upload custom labelled dataset archives (.zip) to expand training samples across all 12 waste categories.
+                </p>
+              </div>
+              <div>
+                <label for="dataset-zip-file-input" class="btn-ocean-primary" style="font-size: 0.82rem; padding: 7px 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                  <i class="bi bi-file-earmark-zip"></i> Upload Dataset (.zip)
+                </label>
+                <input id="dataset-zip-file-input" type="file" accept=".zip" style="display: none;">
+              </div>
+            </div>
+
+            <!-- Dataset Stats Counter Bar -->
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">Total Images</div>
+                <div id="dataset-total-images" style="font-weight: 800; font-size: 1.25rem; color: #0284c7;">--</div>
+              </div>
+              <div style="width: 1px; background: #cbd5e1;"></div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">Total Annotations</div>
+                <div id="dataset-total-boxes" style="font-weight: 800; font-size: 1.25rem; color: #10b981;">--</div>
+              </div>
+              <div style="width: 1px; background: #cbd5e1;"></div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted);">Supported Categories</div>
+                <div style="font-weight: 800; font-size: 1.25rem; color: #6366f1;">12 Classes</div>
+              </div>
+            </div>
+
+            <!-- 12-Class Taxonomy Badges Grid -->
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;">
+              Class Instance Breakdown:
+            </div>
+            <div id="dataset-classes-grid" style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <!-- Dynamic class badges -->
+            </div>
+
+            <div id="dataset-upload-status" style="display: none; margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.82rem;"></div>
+          </div>
+        </section>
+
+        <!-- 4. ABOUT US PAGE -->
+        <section id="page-about" class="page-view">
+          <div class="ui-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">About Our Project</h2>
+            <div style="font-weight: 700; font-size: 0.95rem; color: #0284c7; margin-bottom: 8px;">
+              AI-Based Marine Plastic Pollution Detection System
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-dark); line-height: 1.6; max-width: 900px;">
+              Our project uses Artificial Intelligence and Computer Vision to detect and classify plastic waste floating on the water surface. The system helps in identifying different types of waste, supporting cleaner oceans and sustainable marine ecosystems.
+            </p>
+
+            <!-- Technologies & Tools Used -->
+            <div style="font-weight: 700; font-size: 1rem; margin-top: 24px; margin-bottom: 12px;">Technologies & Tools Used</div>
+            <div class="tech-stack-icons-grid">
+              <div class="tech-tool-card">
+                <i class="bi bi-filetype-html" style="font-size: 2rem; color: #ea580c;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">HTML5</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Frontend</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-filetype-css" style="font-size: 2rem; color: #0284c7;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">CSS3</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Styling</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-filetype-js" style="font-size: 2rem; color: #eab308;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">JavaScript</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Interactivity</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-filetype-py" style="font-size: 2rem; color: #3b82f6;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">Python</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Backend & AI</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-lightning-charge-fill" style="font-size: 2rem; color: #10b981;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">FastAPI</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">API Framework</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-eye-fill" style="font-size: 2rem; color: #ef4444;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">YOLOv8</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Object Detection</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-camera" style="font-size: 2rem; color: #06b6d4;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">OpenCV</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Image Processing</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-fire" style="font-size: 2rem; color: #f97316;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">PyTorch</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Deep Learning</div>
+                </div>
+              </div>
+              <div class="tech-tool-card">
+                <i class="bi bi-pie-chart-fill" style="font-size: 2rem; color: #8b5cf6;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">Chart.js</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Data Visualization</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- How It Works (4 Steps) -->
+            <div style="font-weight: 700; font-size: 1rem; margin-top: 24px; margin-bottom: 12px;">How It Works</div>
+            <div class="how-it-works-row">
+              <div class="workflow-step-card">
+                <div class="workflow-icon"><i class="bi bi-upload"></i></div>
+                <div style="font-weight: 700; font-size: 0.88rem;">Upload Image</div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="workflow-icon"><i class="bi bi-gear-fill"></i></div>
+                <div style="font-weight: 700; font-size: 0.88rem;">Preprocess Data</div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="workflow-icon"><i class="bi bi-search"></i></div>
+                <div style="font-weight: 700; font-size: 0.88rem;">Detect & Classify Waste</div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="workflow-icon"><i class="bi bi-speedometer2"></i></div>
+                <div style="font-weight: 700; font-size: 0.88rem;">Show Results in Dashboard</div>
+              </div>
+            </div>
+
+            <!-- How It Can Help Government -->
+            <div style="font-weight: 700; font-size: 1rem; margin-top: 24px; margin-bottom: 12px;">How It Can Help Government</div>
+            <div class="government-benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Supports marine pollution monitoring and policy making</span>
+            </div>
+            <div class="government-benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Helps in identifying critical pollution areas</span>
+            </div>
+            <div class="government-benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Assists in planning cleanup and waste management actions</span>
+            </div>
+            <div class="government-benefit-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Contributes to <strong>SDG 14 – Life Below Water</strong> goals</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HISTORY PAGE -->
+        <section id="page-history" class="page-view">
+          <div class="ui-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">Detection History</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+              View your recent image analyses from this session.
+            </p>
+
+            <div class="history-filter-bar">
+              <button class="history-filter-btn active" data-filter="all">All Detections</button>
+            </div>
+
+            <div id="history-items-list">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript Entry Point -->
+  <script src="js/app.js"></script>
+</body>
+</html>

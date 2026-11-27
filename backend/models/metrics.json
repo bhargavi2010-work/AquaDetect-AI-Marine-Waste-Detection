@@ -1,0 +1,12 @@
+{
+  "is_model_trained": true,
+  "weights_path": "D:\\SEM_3\\Science of Living - III\\AI-Based Marine Plastic Pollution Detection System\\backend\\models\\best.pt",
+  "metrics_available": true,
+  "map50": 0.0544,
+  "map50_95": 0.0346,
+  "precision": 0.8156,
+  "recall": 0.061,
+  "epochs_trained": 10,
+  "last_finetuned": "2026-11-22 11:29:40",
+  "device_used": "cpu"
+}
