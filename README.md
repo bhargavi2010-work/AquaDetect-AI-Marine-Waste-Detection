@@ -130,8 +130,3 @@ Open in your browser:
 ```bash
 pytest tests/test_api.py -v
 ```
-
----
-
-## Team (Group 01)
-Built collaboratively by **Monisha S**, **Saeema Shaikh**, **Bhargavi Suthar**, **Vidhi Patel**, **Mahi Patel**, and **Suyog Pandey**.
